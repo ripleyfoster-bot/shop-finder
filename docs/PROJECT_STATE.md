@@ -20,8 +20,9 @@ Both use the same `index.html`. The GitHub copy only adds the manifest and icon 
 - 27 December 2026, at the centre: he reported the directions were right. Which route, and how many: Not yet defined
 - 27 December 2026, at the centre: there is no ground-floor way through the middle, as the printed map shows. Crossing means going up and over the first floor, or round the ends
 - 27 December 2026, iPhone: the installed app updated itself from 1.0 to 1.1
+- 27 December 2026, iPhone, version 1.1: he reported the route via the first floor is working (Luke to UGG, up one escalator and down the other, with screenshots). Whether he walked it: Not yet defined
 
-The checks at the centre were on version 1.0. Not yet reported by him: the version 1.1 directions, a route that goes up and over the first floor, my list, GPS, scanning.
+The earlier directions check was on version 1.0. Not yet reported by him: which way each escalator runs, my list, GPS, scanning.
 
 ## Built, tested by Claude in a desktop browser only
 - One centre, digitised from the photo: 114 shops, ground and first floors, 7 shop categories plus facilities
@@ -49,5 +50,5 @@ The checks at the centre were on version 1.0. Not yet reported by him: the versi
 - Units 3, 4-5, 19, 22, 55, 55a, 56, 69, 91, 102, 107 and 130 are on the plan but not in the printed shop list, so they show blank
 
 ## Open
-1. Walk a route that crosses the middle, such as Hallmark to Calvin Klein, and check the first-floor crossing
+1. Confirm the escalators used on the first-floor route run in the direction the app says
 2. Scan a second centre's map
