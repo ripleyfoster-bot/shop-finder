@@ -19,8 +19,9 @@ Both use the same `index.html`. The GitHub copy only adds the manifest and icon 
 - 27 December 2026, iPhone: the GitHub Pages version is live, installs to the Home Screen and opens in aeroplane mode
 - 27 December 2026, at the centre: he reported the directions were right. Which route, and how many: Not yet defined
 - 27 December 2026, at the centre: there is no ground-floor way through the middle, as the printed map shows. Crossing means going up and over the first floor, or round the ends
+- 27 December 2026, iPhone: the installed app updated itself from 1.0 to 1.1
 
-These were on version 1.0. Not yet reported by him: version 1.1, a route that goes up and over the first floor, my list, GPS, scanning.
+The checks at the centre were on version 1.0. Not yet reported by him: the version 1.1 directions, a route that goes up and over the first floor, my list, GPS, scanning.
 
 ## Built, tested by Claude in a desktop browser only
 - One centre, digitised from the photo: 114 shops, ground and first floors, 7 shop categories plus facilities
