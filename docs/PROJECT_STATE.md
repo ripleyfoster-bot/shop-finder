@@ -51,7 +51,8 @@ The earlier directions check was on version 1.0. Not yet tested by him: walking 
 - Units 3, 4-5, 19, 22, 55, 55a, 56, 69, 91, 102, 107 and 130 are on the plan but not in the printed shop list, so they show blank
 
 ## Open
-1. On the next visit, walk the first-floor route and confirm the south end has both an up and a down escalator
-2. Known fault, version 1.1: the app only knows the left-hand (west) escalator of each pair, so the red line can lead to the one running the wrong way. Needs which side goes up at each end
-3. Known fault, version 1.1: the cash machine marker sits in the open area. The printed map points to the corner between Luke (49) and Joe Browns (50)
-4. Scan a second centre's map
+1. NEXT JOB: escalators. The app only knows the left-hand (west) escalator of each pair, so the red line can lead to the one running the wrong way. Which side goes up at each end: Not yet defined. If it stays unknown, show both and have the directions say "take the up escalator"
+2. NEXT JOB, same update: the cash machine marker sits in the open area. The printed map points to the corner between Luke (49) and Joe Browns (50)
+3. Then: scan a real map photo in the Claude version, starting with this centre's, because there is a checked copy to compare against
+4. On the next visit: walk a route over the first floor and confirm it
+5. Not tried by Ripley: my list, GPS
