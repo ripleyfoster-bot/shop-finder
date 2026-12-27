@@ -147,7 +147,7 @@ const named=u=>u.shops&&u.shops.some(s=>s.c[0]!==7),nm=u=>u.shops.find(s=>s.c[0]
 function along(a,b){const L=D(a.x,a.y,b.x,b.y);if(a.f!==b.f||L<.5)return[];return Object.values(G.units).filter(u=>u.f===a.f&&named(u)).map(u=>({u,s:onSeg(a,b,u.door.x,u.door.y)})).filter(o=>o.s.d<.8).sort((p,q)=>p.s.t-q.s.t).map(o=>({...o,side:(b.x-a.x)*(o.u.c[1]-a.y)-(b.y-a.y)*(o.u.c[0]-a.x)>0?'right':'left'}))}
 function passes(p,dest){const s=new Set();for(let i=1;i<p.pts.length;i++)for(const o of along(p.pts[i-1],p.pts[i]))s.add(nm(o.u));s.delete(dest);const h=nearName();s.delete(h);return s.size}
 function best(shop,fd){let b=null;for(const i of shop.u){const u=G.units[i];if(!u)continue;const r=reach(fd,u.door);if(!b||r.d<b.d)b={d:r.d,u}}return b}
-function nearName(p=loc){let b=null;for(const u of Object.values(G.units)){if(u.f!==p.f||!named(u))continue;const d=D(u.door.x,u.door.y,p.x,p.y)+D(u.c[0],u.c[1],p.x,p.y)*.2;if(!b||d<b.d)b={d,n:nm(u)}}return b?b.n:'the map start'}
+function nearName(p=loc){if(p.n&&M.shops.some(s=>s.n===p.n))return p.n;let b=null;for(const u of Object.values(G.units)){if(u.f!==p.f||!named(u))continue;const d=D(u.door.x,u.door.y,p.x,p.y)+D(u.c[0],u.c[1],p.x,p.y)*.2;if(!b||d<b.d)b={d,n:nm(u)}}return b?b.n:'the map start'}
 function distText(p,n){const sc=scale();const c=passes(p,n);const up=p.pts.some(q=>q.f!==loc.f)?(p.pts.at(-1).f!==loc.f?M.floors[p.pts.at(-1).f].name+' floor, ':''):'';
   return up+(sc?`about ${Math.max(5,Math.round(p.d/sc/5)*5)} m`:c<1?'right by you':`${c} shop${c>1?'s':''} along`)}
 
@@ -158,6 +158,9 @@ function steps(p,shop,u){
     if(l&&!l.link&&Math.abs(turn)<.35){l.b=b;l.h=h;l.units.push(...along(a,b));l.len+=D(a.x,a.y,b.x,b.y)}else legs.push({a,b,h,turn,units:along(a,b),len:D(a.x,a.y,b.x,b.y)})}
   // tiny wiggles are not turns
   for(let i=legs.length-2;i>0;i--)if(!legs[i].link&&legs[i].len<14&&!legs[i-1].link&&!legs[i+1].link){const n=legs[i+1],q=legs[i-1];n.turn=Math.atan2(Math.sin(n.h-q.h),Math.cos(n.h-q.h));legs.splice(i,1)}
+  const landing=q=>(M.links||[]).some(k=>[k.a,k.b].some(e=>e[0]===q.f&&D(e[1],e[2],q.x,q.y)<3));
+  for(let i=0;i<legs.length;i++){const l=legs[i],q=legs[i-1],n=legs[i+1];if(l.link||l.len>=16||!n)continue;
+    if((q?q.link:landing(l.a))&&!n.link){n.turn=null;legs.splice(i--,1)}else if(n.link&&q&&!q.link){legs.splice(i,1);i=Math.max(-1,i-2)}}
   const out=[];legs.forEach((l,i)=>{if(l.link){const up=l.b.f>l.a.f;out.push({i:up?'up':'down',at:l.b,t:`Take the ${l.link} ${up?'up':'down'} to the ${M.floors[l.b.f].name} floor`});return}
     const near=nearName(),corner=l.turn==null?near:nearName(l.a),seen=[...new Set(l.units.map(o=>nm(o.u)))].filter(n=>n!==shop.n&&n!==near&&n!==corner);
     const show=seen.length>3?[seen[0],seen[seen.length>>1],seen.at(-1)]:seen;const ps=show.length?`, passing ${show.join(', ')}`:'';
@@ -225,13 +228,13 @@ function mapsHtml(){const n=gps?.cal?.length||0;return`<div class="top"><h2>Maps
   ${sample?`<p>Photograph the centre's map straight on, with the plan and the shop list both sharp. Claude reads it; this part needs internet.</p>${scanMsg?`<p role="status"><b>${esc(scanMsg)}</b></p>`:`<label class="file"><input type="file" id="photo" accept="image/*">Photograph a map</label>`}`:`<p>${framed?'Scanning is not available in this view.':'Scanning needs the Claude version of this app. Scan it there, press Copy beside the map, then paste it below.'}</p>`}
   ${scanErr?`<p class="err">${esc(scanErr)}</p>`:''}
   <h3>Paste a copied map</h3><textarea id="code" aria-label="Map code" placeholder="Paste map code"></textarea><div class="acts"><button id="imp">Add map</button></div>
-  <h3>GPS</h3>${framed||!navigator.geolocation?'<p>GPS is blocked while the app runs inside Claude. It works in the version installed from a website.</p>':`<p>Experimental. GPS is weak indoors, so treat it as a rough guide. It first has to learn how this map lines up with the ground: stand at two far-apart spots, ideally two entrances, set “I've moved” to that spot, then press the button.</p><div class="acts"><button id="gcal" ${gps?.busy?'disabled':''}>${gps?.busy?'Getting a fix…':`Save this spot (${Math.min(n,2)} of 2)`}</button>${n>1?`<button id="gon" class="${gps.on?'':'go'}">${gps.on?'Turn GPS off':'Follow me with GPS'}</button>`:''}${n?'<button id="gclr">Start again</button>':''}</div>${gps?.msg?`<p role="status"><b>${esc(gps.msg)}</b></p>`:''}`}`}
+  <h3>GPS</h3>${framed||!navigator.geolocation?'<p>GPS is blocked while the app runs inside Claude. It works in the version installed from a website.</p>':`<p>Experimental. GPS is weak indoors, so treat it as a rough guide. It first has to learn how this map lines up with the ground: stand at two far-apart spots, ideally two entrances, set “I've moved” to that spot, then press the button.</p><div class="acts"><button id="gcal" ${gps?.busy?'disabled':''}>${gps?.busy?'Getting a fix…':`Save this spot (${Math.min(n,2)} of 2)`}</button>${n>1?`<button id="gon" class="${gps.on?'':'go'}">${gps.on?'Turn GPS off':'Follow me with GPS'}</button>`:''}${n?'<button id="gclr">Start again</button>':''}</div>${gps?.msg?`<p role="status"><b>${esc(gps.msg)}</b></p>`:''}`}<p class="mut">Version 1.1</p>`}
 function render(keep){drawMap();panel(keep)}
 
 /* ---------- actions ---------- */
-function openMap(m){stopGps();const ed=get('edit.'+m.id,null);M={...m,shops:ed||m.shops.map(s=>({...s}))};G=build(M);const s=get('loc.'+m.id,null)||m.start;loc={f:s[0],x:s[1],y:s[2]};stars=get('stars.'+m.id,[]).filter(n=>M.shops.some(s=>s.n===n));gps={cal:get('gps.'+m.id,[]),on:false};cat=-1;off=false;sel=null;route=null;queue=[];pending=null;put('cur',m.id);centre(loc,m.id==='built'?230:m.floors[loc.f].view[2]*.5);mode='list'}
-function setLoc(f,x,y){const s=snap(f,x,y);loc={f,x:s?s.x:x,y:s?s.y:y};put('loc.'+M.id,[loc.f,loc.x,loc.y])}
-const atShop=s=>{const b=best(s,flood(loc));if(b)setLoc(b.u.f,b.u.door.x,b.u.door.y)};
+function openMap(m){stopGps();const ed=get('edit.'+m.id,null);M={...m,shops:ed||m.shops.map(s=>({...s}))};G=build(M);const s=get('loc.'+m.id,null)||m.start;loc={f:s[0],x:s[1],y:s[2],n:s[3]||undefined};stars=get('stars.'+m.id,[]).filter(n=>M.shops.some(s=>s.n===n));gps={cal:get('gps.'+m.id,[]),on:false};cat=-1;off=false;sel=null;route=null;queue=[];pending=null;put('cur',m.id);centre(loc,m.id==='built'?230:m.floors[loc.f].view[2]*.5);mode='list'}
+function setLoc(f,x,y,n){const s=snap(f,x,y);loc={f,x:s?s.x:x,y:s?s.y:y,n};put('loc.'+M.id,[loc.f,loc.x,loc.y,n])}
+const atShop=s=>{const b=best(s,flood(loc));if(b)setLoc(b.u.f,b.u.door.x,b.u.door.y,s.c[0]===7?undefined:s.n)};
 function guide(s){const o=ranked([s])[0];if(!o||!o.p)return;sel=s;route={p:o.p,st:steps(o.p,s,o.u)};mode='guide';fl=loc.f;fit(o.p.pts.filter(p=>p.f===fl));render()}
 function nextOf(){const o=ranked(queue)[0];if(!o){mode='list';route=null;return render()}queue=queue.filter(s=>s!==o.s);guide(o.s)}
 function toggle(s){stars=stars.includes(s.n)?stars.filter(n=>n!==s.n):[...stars,s.n];put('stars.'+M.id,stars)}
@@ -258,7 +261,7 @@ $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
     case'arr':return arrive();
     case'tour':queue=M.shops.filter(s=>stars.includes(s.n));return nextOf();
     case'clr':stars=[];put('stars.'+M.id,stars);return render();
-    case'rens':{const v=$('ren').value.trim();if(!v)return;stars=stars.map(n=>n===sel.n?v:n);sel.n=v;put('stars.'+M.id,stars);saveEdits();return render()}
+    case'rens':{const v=$('ren').value.trim();if(!v)return;stars=stars.map(n=>n===sel.n?v:n);if(loc.n===sel.n)loc.n=v;sel.n=v;put('stars.'+M.id,stars);saveEdits();return render()}
     case'rem':stars=stars.filter(n=>n!==sel.n);put('stars.'+M.id,stars);M.shops=M.shops.filter(s=>s!==sel);sel=null;mode='list';saveEdits();return render();
     case'mv':mode='move';return drawMap();
     case'imp':return importCode();
@@ -282,7 +285,7 @@ svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
 svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.12:.89)},{passive:false});
 function tap(e){const[x,y]=toMap(e.clientX,e.clientY);const hitEl=document.elementsFromPoint(e.clientX,e.clientY).find(n=>n.dataset?.u),u=hitEl&&G.units[hitEl.dataset.u];
   if(mode==='move'){const un=G.units[sel.u[0]].u;un.pt=[x,y];const s=saved.find(m=>m.id===M.id);if(s)put('maps',saved);saveEdits();mode='shop';return render()}
-  if(mode==='pick'){if(u)setLoc(u.f,u.door.x,u.door.y);else setLoc(fl,x,y);clearQ();if(ret==='guide')return guide(sel);mode='list';return render()}
+  if(mode==='pick'){if(u)setLoc(u.f,u.door.x,u.door.y,named(u)?nm(u):undefined);else setLoc(fl,x,y);clearQ();if(ret==='guide')return guide(sel);mode='list';return render()}
   if(mode==='guide')return;
   if(u?.shops){sel=(cat>=0&&u.shops.find(s=>s.c.includes(cat)))||u.shops[0];pending=null;mode='shop';return render()}
   const s=snap(fl,x,y);if(s){pending={f:fl,x:s.x,y:s.y};sel=null;mode='spot';render()}}
@@ -326,6 +329,6 @@ const cur=get('cur','built');openMap([BUILTIN,...saved].find(m=>m.id===cur)||BUI
 new ResizeObserver(()=>vb()).observe(svg);
 if(self.claude?.use)claude.use('sample').then(async s=>{if(s&&(await s.limits()).images){sample=s;if(mode==='maps')panel(true)}}).catch(()=>{});
 if(!framed&&'serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-self.__sf={get M(){return M},get G(){return G},get loc(){return loc},ranked,steps,distText,toMapData,named};
+self.__sf={pathTo,flood,best,atShop,setLoc,nearName,get M(){return M},get G(){return G},get loc(){return loc},ranked,steps,distText,toMapData,named};
 }
 </script></body></html>

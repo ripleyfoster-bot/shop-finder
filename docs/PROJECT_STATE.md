@@ -2,6 +2,8 @@
 
 Last updated: 27 December 2026
 
+Current version: 1.1 (shown at the bottom of the Maps screen; `sw.js` cache `shopfinder-2`)
+
 ## Goal
 Photograph a shopping centre's printed map, pull out and categorise the shops, and turn it into an interactive map that guides you to shops of interest, with or without internet.
 
@@ -16,8 +18,9 @@ Both use the same `index.html`. The GitHub copy only adds the manifest and icon 
 ## Tested by Ripley on his own device
 - 27 December 2026, iPhone: the GitHub Pages version is live, installs to the Home Screen and opens in aeroplane mode
 - 27 December 2026, at the centre: he reported the directions were right. Which route, and how many: Not yet defined
+- 27 December 2026, at the centre: there is no ground-floor way through the middle, as the printed map shows. Crossing means going up and over the first floor, or round the ends
 
-Not yet reported by him: a route that goes up and over the first floor, my list, GPS, scanning.
+These were on version 1.0. Not yet reported by him: version 1.1, a route that goes up and over the first floor, my list, GPS, scanning.
 
 ## Built, tested by Claude in a desktop browser only
 - One centre, digitised from the photo: 114 shops, ground and first floors, 7 shop categories plus facilities
@@ -25,6 +28,7 @@ Not yet reported by him: a route that goes up and over the first floor, my list,
 - Setting position by the nearest shop
 - Directions by landmark, with left and right turns and floor changes
 - My list: guided round starred shops, nearest first
+- Version 1.1 wording fixes: the start shop is always the one he picked, and stepping on or off an escalator is no longer called a turn. Checked on all 14,592 shop-to-shop and shop-to-facility routes
 - Pasting in a copied map (tested with made-up data)
 - GPS calibration and following, with simulated positions only
 
@@ -35,7 +39,6 @@ Not yet reported by him: a route that goes up and over the first floor, my list,
 - Renaming, removing and moving a shop
 
 ## Assumed
-- The printed map shows no ground-floor way through the middle, so some routes go up and over the first floor
 - Each shop's entrance is at the nearest point on the mall to the middle of its unit
 - Escalators run both ways
 
@@ -46,6 +49,4 @@ Not yet reported by him: a route that goes up and over the first floor, my list,
 
 ## Open
 1. Walk a route that crosses the middle, such as Hallmark to Calvin Klein, and check the first-floor crossing
-2. Is there a ground-floor cut-through?
-3. Scan a second centre's map
-4. Show a version number in the app, so it is clear which build a phone is running
+2. Scan a second centre's map
