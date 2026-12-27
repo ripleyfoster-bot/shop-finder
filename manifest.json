@@ -1,0 +1,16 @@
+{
+ "name": "Shop Finder",
+ "short_name": "Shop Finder",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#d4002a",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
