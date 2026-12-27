@@ -43,7 +43,7 @@ The earlier directions check was on version 1.0. Not yet tested by him: walking 
 
 ## Assumed
 - Each shop's entrance is at the nearest point on the mall to the middle of its unit
-- The south end also has both an up and a down escalator, as the printed map shows a pair at each end
+- The south end's pair is one up and one down. The printed map shows two escalators at each end, one either side of the middle, but not which way they run
 
 ## Decisions
 - Position comes from "which shop are you next to?". GPS is an optional extra because it is weak indoors
@@ -52,4 +52,6 @@ The earlier directions check was on version 1.0. Not yet tested by him: walking 
 
 ## Open
 1. On the next visit, walk the first-floor route and confirm the south end has both an up and a down escalator
-2. Scan a second centre's map
+2. Known fault, version 1.1: the app only knows the left-hand (west) escalator of each pair, so the red line can lead to the one running the wrong way. Needs which side goes up at each end
+3. Known fault, version 1.1: the cash machine marker sits in the open area. The printed map points to the corner between Luke (49) and Joe Browns (50)
+4. Scan a second centre's map
