@@ -21,8 +21,9 @@ Both use the same `index.html`. The GitHub copy only adds the manifest and icon 
 - 27 December 2026, at the centre: there is no ground-floor way through the middle, as the printed map shows. Crossing means going up and over the first floor, or round the ends
 - 27 December 2026, iPhone: the installed app updated itself from 1.0 to 1.1
 - 27 December 2026, iPhone, version 1.1: the route via the first floor displays correctly (Luke to UGG, with screenshots). Seen on screen only: he did not walk it or use the escalators
+- 27 December 2026, at the centre: he reported both an up and a down escalator, with a photo of the north end beside UGG. The south end, near Caffe Valeria: Not yet defined
 
-The earlier directions check was on version 1.0. Not yet tested by him: walking the first-floor route, which way each escalator runs, my list, GPS, scanning.
+The earlier directions check was on version 1.0. Not yet tested by him: walking the first-floor route, the escalators at the south end, my list, GPS, scanning.
 
 ## Built, tested by Claude in a desktop browser only
 - One centre, digitised from the photo: 114 shops, ground and first floors, 7 shop categories plus facilities
@@ -42,7 +43,7 @@ The earlier directions check was on version 1.0. Not yet tested by him: walking 
 
 ## Assumed
 - Each shop's entrance is at the nearest point on the mall to the middle of its unit
-- Escalators run both ways
+- The south end also has both an up and a down escalator, as the printed map shows a pair at each end
 
 ## Decisions
 - Position comes from "which shop are you next to?". GPS is an optional extra because it is weak indoors
@@ -50,5 +51,5 @@ The earlier directions check was on version 1.0. Not yet tested by him: walking 
 - Units 3, 4-5, 19, 22, 55, 55a, 56, 69, 91, 102, 107 and 130 are on the plan but not in the printed shop list, so they show blank
 
 ## Open
-1. On the next visit, walk the first-floor route and confirm the escalators run in the direction the app says
+1. On the next visit, walk the first-floor route and confirm the south end has both an up and a down escalator
 2. Scan a second centre's map
