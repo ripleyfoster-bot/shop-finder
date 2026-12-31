@@ -23,8 +23,8 @@ button:disabled{opacity:.45}:focus-visible{outline:3px solid var(--red);outline-
 </style></head><body>
 <style>
 #app{height:100dvh;display:grid;grid-template:auto minmax(0,43fr) minmax(0,57fr)/minmax(0,1fr)}
-header{display:flex;gap:8px;align-items:center;padding:8px 12px;border-top:6px solid var(--red)}
-#q{flex:1;height:44px;font-size:16px;padding:0 12px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg)}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-top:6px solid var(--red)}
+#tabs{flex:1 1 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#tabs button{flex:none;border-color:var(--line);padding:0 12px}#tabs .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#q{flex:1 0 100%;height:44px;font-size:16px;padding:0 12px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg)}
 #stage{position:relative;background:var(--floor);overflow:hidden}
 #svg{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
 .ov{position:absolute;display:flex;gap:6px}#floors{left:10px;top:10px}#zoom{right:10px;bottom:10px;flex-direction:column}
@@ -50,11 +50,11 @@ ol svg{flex:none;width:30px;height:30px;fill:none;stroke:var(--red);stroke-width
 textarea{width:100%;height:80px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);font-size:16px;padding:8px}
 label.file{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--red);color:light-dark(#fff,#111);font-weight:600;cursor:pointer}label.file input{position:absolute;opacity:0;width:1px}
 h3{font-size:17px;margin:20px 0 4px}.err{color:var(--red);font-weight:600}
-@media(min-width:800px){#app{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 400px}header{grid-column:1/-1}#panel{border-top:0;border-left:1.5px solid var(--ink)}}
+@media(min-width:800px){#app{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 400px}header{grid-column:1/-1}#q{flex:0 1 380px}#panel{border-top:0;border-left:1.5px solid var(--ink)}}
 [hidden]{display:none!important}
 </style>
 <div id="app">
-<header><h1>Shop Finder</h1><input id="q" type="search" placeholder="Search shops" aria-label="Search shops" autocomplete="off"><button id="maps">Maps</button></header>
+<header><h1 class="sr">Shop Finder</h1><nav id="tabs" aria-label="Centre"></nav><button id="maps">Maps</button><input id="q" type="search" placeholder="Search shops" aria-label="Search shops" autocomplete="off"></header>
 <div id="stage"><svg id="svg" role="img" aria-label="Centre map"></svg><div class="ov" id="floors"></div>
 <div class="ov" id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zme" aria-label="Centre on me">Me</button></div><div id="hint" hidden></div></div>
 <main id="panel"></main>
@@ -102,7 +102,7 @@ const F=(n,t,f,x,y,k=x)=>{const id='~'+n+k;(f?first:ground).push({id,pt:[x,y],t}
 F('Toilets, baby change, Changing Places (west)','WC',0,462,558);F('Toilets, accessible, baby change (east)','WC',0,1086,427);F('Toilets, baby change (upstairs)','WC',1,629,209);
 F('Cash machines','£',0,822,653,803);F('Guest Services','i',0,775,729);F('Lift (north)','L',0,768,515);F('Lift (south)','L',0,842,694);F('Quickstitch alterations','QS',0,976,611);F('Rai Brow Bar','R',0,1034,610);F('Electric vehicle charging (west)','EV',0,476,418);F('Play area (east)','P',0,1046,386);
 F('Kiddy Cars (west)','K',0,494,418);F('Kiddy Cars (north)','K',0,813,457);F('Kiddy Cars (south)','K',0,829,736);F('Kiddy Cars (east)','K',0,1092,410);
-const BUILTIN={id:'built',name:'Outlet centre (your photo)',floors:[
+const BUILTIN={id:'built',s:'Outlet centre',name:'Outlet centre (your photo)',floors:[
 {name:'Ground',view:[430,362,752,390],units:ground,paths:[[793,452,793,536],[793,536,563,536,532,512,504,512],[504,418,504,512,506,616,613,616,613,669,793,669],[793,669,793,748],[793,536,1010,531,1106,491],[1108,408,1106,491,1103,610,977,610,977,667,793,669]]},
 {name:'First',view:[596,136,150,260],units:first,paths:[[671,205,671,328,671,368],[648,196,671,205],[671,368,722,370]]}],
 links:[{t:'escalator',a:[0,793,536],b:[1,671,205],ia:[[767,533],[819,533]],ib:[[659,205],[683,205]]},{t:'escalator',a:[0,793,669],b:[1,671,328],ia:[[767,667],[819,667]],ib:[[661,328],[683,328]]},{t:'lift',a:[0,768,536],b:[1,648,196]},{t:'lift',a:[0,842,668],b:[1,722,370]}],
@@ -189,7 +189,7 @@ function steps(p,shop,u){
   const landing=q=>(M.links||[]).some(k=>[k.a,k.b].some(e=>e[0]===q.f&&D(e[1],e[2],q.x,q.y)<3));
   for(let i=0;i<legs.length;i++){const l=legs[i],q=legs[i-1],n=legs[i+1];if(l.link||l.len>=16*K||!n)continue;
     if((q?q.link:landing(l.a))&&!n.link){n.turn=null;legs.splice(i--,1)}else if(n.link&&q&&!q.link){legs.splice(i,1);i=Math.max(-1,i-2)}}
-  const out=[];legs.forEach((l,i)=>{if(l.link){const up=l.b.f>l.a.f;out.push({i:up?'up':'down',at:l.b,t:l.link==='escalator'?`Take the ${up?'up':'down'} escalator to the ${lvl(l.b.f)}`:`Take the ${l.link} ${up?'up':'down'} to the ${lvl(l.b.f)}`});return}
+  const out=[];legs.forEach((l,i)=>{if(l.link){const up=l.b.f>l.a.f;out.push({i:(l.link==='escalator'?'e':l.link==='lift'?'l':'')+(up?'up':'down'),at:l.b,t:l.link==='escalator'?`Take the ${up?'up':'down'} escalator to the ${lvl(l.b.f)}`:`Take the ${l.link} ${up?'up':'down'} to the ${lvl(l.b.f)}`});return}
     const near=nearName(),corner=l.turn==null?near:nearName(l.a),seen=[...new Set(l.units.map(o=>nm(o.u)))].filter(n=>n!==shop.n&&n!==near&&n!==corner);
     const show=seen.length>3?[seen[0],seen[seen.length>>1],seen.at(-1)]:seen;const ps=show.length?`, passing ${show.join(', ')}`:'';
     if(l.len<6&&i&&i<legs.length-1)return;
@@ -197,7 +197,7 @@ function steps(p,shop,u){
     else{const r=l.turn>0,sharp=Math.abs(l.turn)<.95;out.push({i:r?'right':'left',at:l.b,t:`${l.bend?'Follow the mall round to the':sharp?'Bear':'Turn'} ${r?'right':'left'} by ${corner}${ps}`})}});
   const last=[...legs].reverse().find(l=>!l.link&&l.len>3);let side='';if(last){side=(Math.cos(last.h)*(u.c[1]-last.a.y)-Math.sin(last.h)*(u.c[0]-last.a.x))>0?' on your right':' on your left'}
   out.push({i:'end',at:u.door,t:/^Lanes/.test(u.u.id)?`${shop.n} is in The Lanes. The map doesn't show which unit`:shop.e?shop.e:shop.i?`${shop.n} is inside ${shop.i},${side||' right here'}`:shop.c[0]===7?`${shop.n}:${side||' right here'}`:`${shop.n} is${side||' right here'}`,end:1});return out}
-const ICON={go:'M15 26V5M7 13l8-8 8 8',left:'M24 26V13H6M13 6l-7 7 7 7',right:'M6 26V13h18M17 6l7 7-7 7',up:'M4 24h6v-6h6v-6h6V6h4',down:'M4 6h6v6h6v6h6v6h4',end:'M15 27s9-9 9-15a9 9 0 0 0-18 0c0 6 9 15 9 15zM15 14v-3'};
+const ICON={eup:'M3 24h6L21 7h6M8 14V5M4.500 8.500L8 5l3.500 3.500',edown:'M3 7h6l12 17h6M22 5v9M18.500 10.500L22 14l3.500-3.500',lup:'M5 4h20v22H5zM15 21V10M10.500 14L15 9.500l4.500 4.500',ldown:'M5 4h20v22H5zM15 9v11M10.500 16L15 20.500l4.500-4.500',go:'M15 26V5M7 13l8-8 8 8',left:'M24 26V13H6M13 6l-7 7 7 7',right:'M6 26V13h18M17 6l7 7-7 7',up:'M4 24h6v-6h6v-6h6V6h4',down:'M4 6h6v6h6v6h6v6h4',end:'M15 27s9-9 9-15a9 9 0 0 0-18 0c0 6 9 15 9 15zM15 14v-3'};
 
 /* ---------- map drawing ---------- */
 let V={x:0,y:0,w:300},ret='list';const svg=$('svg');
@@ -218,7 +218,7 @@ function drawMap(){
     if(u.u.pt)h+=`<circle class="${cls}" ${st} cx="${u.c[0]}" cy="${u.c[1]}" r="${sr}"/>`+(u.u.t?`<text class="fact" x="${u.c[0]}" y="${u.c[1]}" style="font-size:${(u.u.t.length>1?4:6)*(M.k||1)}px">${esc(u.u.t)}</text>`:'');
     else h+=`<polygon class="${cls}" ${st} points="${u.u.p}"/>`+label(u)}
   if(M.id==='built'&&!fl)for(const[x,y,t]of[[793,446,'North entrance'],[793,757,'South entrance'],[504,409,'West entrance'],[1108,400,'East entrance']])h+=`<text class="lab" x="${x}" y="${y}" font-size="7">${t}</text>`;
-  for(const l of M.links||[])for(const e of[[l.a,l.ia],[l.b,l.ib]])if(e[0][0]===fl&&l.t!=='lift')for(const p of e[1]||[[e[0][1],e[0][2]]])h+=`<g transform="translate(${p[0]} ${p[1]}) scale(${f.img?sr/5:M.k||1})"><circle r="4.6" class="fac"/><path d="M-2.6 2h1.6L1 -2h1.6" style="stroke:var(--bg);fill:none;stroke-width:1.2"/></g>`;
+  for(const l of M.links||[])for(const e of[[l.a,l.ia],[l.b,l.ib]])if(e[0][0]===fl&&l.t!=='lift')for(const p of e[1]||[[e[0][1],e[0][2]]])h+=`<g transform="translate(${p[0]} ${p[1]}) scale(${f.img?sr/5:M.k||1})"><circle r="4.6" class="fac"/><path d="${l.t==='stairs'?'M-2.9 2.4h1.7v-1.6h1.6v-1.6h1.6v-1.6h1':'M-2.6 2h1.6L1 -2h1.6'}" style="stroke:var(--bg);fill:none;stroke-width:1.2"/></g>`;
   const k=V.w/300;
   if(route){let seg=[];const flush=()=>{if(seg.length>1)h+=`<polyline class="route" style="stroke-width:${4*k}" points="${seg.map(p=>p.x+','+p.y).join(' ')}"/>`;seg=[]};route.p.pts.forEach(p=>p.f===fl?seg.push(p):flush());flush();const e=route.p.pts.at(-1);if(e.f===fl)h+=`<circle cx="${e.x}" cy="${e.y}" r="${5*k}" style="fill:var(--ink);stroke:var(--bg);stroke-width:${1.5*k}"/>`}
   if(pending&&pending.f===fl)h+=`<circle cx="${pending.x}" cy="${pending.y}" r="${6*k}" style="fill:none;stroke:var(--red);stroke-width:${2*k}"/>`;
@@ -259,11 +259,12 @@ function mapsHtml(){const n=gps?.cal?.length||0;return`<div class="top"><h2>Maps
   ${sample?`<p>Photograph the centre's map straight on, with the plan and the shop list both sharp. Claude reads it; this part needs internet.</p>${scanMsg?`<p role="status"><b>${esc(scanMsg)}</b></p>`:`<label class="file"><input type="file" id="photo" accept="image/*">Photograph a map</label>`}`:`<p>${framed?'Scanning is not available in this view.':'Scanning needs the Claude version of this app. Scan it there, press Copy beside the map, then paste it below.'}</p>`}
   ${scanErr?`<p class="err">${esc(scanErr)}</p>`:''}
   <h3>Paste a copied map</h3><textarea id="code" aria-label="Map code" placeholder="Paste map code"></textarea><div class="acts"><button id="imp">Add map</button></div>
-  <h3>GPS</h3>${framed||!navigator.geolocation?'<p>GPS is blocked while the app runs inside Claude. It works in the version installed from a website.</p>':`<p>Experimental. GPS is weak indoors, so treat it as a rough guide. It first has to learn how this map lines up with the ground: stand at two far-apart spots, ideally two entrances, set “I've moved” to that spot, then press the button.</p><div class="acts"><button id="gcal" ${gps?.busy?'disabled':''}>${gps?.busy?'Getting a fix…':`Save this spot (${Math.min(n,2)} of 2)`}</button>${n>1?`<button id="gon" class="${gps.on?'':'go'}">${gps.on?'Turn GPS off':'Follow me with GPS'}</button>`:''}${n?'<button id="gclr">Start again</button>':''}</div>${gps?.msg?`<p role="status"><b>${esc(gps.msg)}</b></p>`:''}`}<p class="mut">Version 1.2</p>`}
+  <h3>GPS</h3>${framed||!navigator.geolocation?'<p>GPS is blocked while the app runs inside Claude. It works in the version installed from a website.</p>':`<p>Experimental. GPS is weak indoors, so treat it as a rough guide. It first has to learn how this map lines up with the ground: stand at two far-apart spots, ideally two entrances, set “I've moved” to that spot, then press the button.</p><div class="acts"><button id="gcal" ${gps?.busy?'disabled':''}>${gps?.busy?'Getting a fix…':`Save this spot (${Math.min(n,2)} of 2)`}</button>${n>1?`<button id="gon" class="${gps.on?'':'go'}">${gps.on?'Turn GPS off':'Follow me with GPS'}</button>`:''}${n?'<button id="gclr">Start again</button>':''}</div>${gps?.msg?`<p role="status"><b>${esc(gps.msg)}</b></p>`:''}`}<p class="mut">Version 1.3</p>`}
+function tabs(){const all=[...MAPS,...saved];$('tabs').innerHTML=(all.some(m=>m.id===M.id)?all:[...all,M]).map(m=>`<button data-tab="${esc(m.id)}" class="${m.id===M.id?'on':''}" aria-pressed="${m.id===M.id}">${esc(m.s||m.name)}</button>`).join('')}
 function render(keep){drawMap();panel(keep)}
 
 /* ---------- actions ---------- */
-function openMap(m){stopGps();const ed=get('edit.'+m.id,null);M={...m,shops:ed||m.shops.map(s=>({...s}))};G=build(M);const s=get('loc.'+m.id,null)||m.start;loc={f:s[0],x:s[1],y:s[2],n:s[3]||undefined};stars=get('stars.'+m.id,[]).filter(n=>M.shops.some(s=>s.n===n));gps={cal:get('gps.'+m.id,[]),on:false};cat=-1;off=false;sel=null;route=null;queue=[];pending=null;put('cur',m.id);centre(loc,m.id==='built'?230:m.k?340:m.floors[loc.f].view[2]*.5);mode=m.ask&&!get('loc.'+m.id,null)?'pick':'list';ret='list'}
+function openMap(m){stopGps();const ed=get('edit.'+m.id,null);M={...m,shops:ed||m.shops.map(s=>({...s}))};G=build(M);const s=get('loc.'+m.id,null)||m.start;loc={f:s[0],x:s[1],y:s[2],n:s[3]||undefined};stars=get('stars.'+m.id,[]).filter(n=>M.shops.some(s=>s.n===n));gps={cal:get('gps.'+m.id,[]),on:false};cat=-1;off=false;sel=null;route=null;queue=[];pending=null;put('cur',m.id);centre(loc,m.id==='built'?230:m.k?340:m.floors[loc.f].view[2]*.5);mode=m.ask&&!get('loc.'+m.id,null)?'pick':'list';ret='list';tabs();const t=$('tabs').querySelector('.on');if(t)$('tabs').scrollLeft=t.offsetLeft-$('tabs').offsetLeft-20}
 function setLoc(f,x,y,n){const s=snap(f,x,y);loc={f,x:s?s.x:x,y:s?s.y:y,n};put('loc.'+M.id,[loc.f,loc.x,loc.y,n])}
 const atShop=(s,id)=>{const b=id?{u:G.units[id]}:best(s,flood(loc));if(b)setLoc(b.u.f,b.u.door.x,b.u.door.y,s.c[0]===7?undefined:s.n)};
 function guide(s){const o=ranked([s])[0];if(!o||!o.p){if(lift){lift=false;put('lift',false);guide(s);$('hint').hidden=false;$('hint').textContent='No lift route on this map, so this uses escalators'}return}sel=s;route={p:o.p,st:steps(o.p,s,o.u)};mode='guide';fl=loc.f;fit(o.p.pts.filter(p=>p.f===fl));render()}
@@ -277,7 +278,7 @@ $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(d.cat){off=d.cat==='mine';cat=off?-1:+d.cat;return render()}
   if(d.step!=null){const s=route.st[d.step];setLoc(s.at.f,s.at.x,s.at.y);if(s.end)return arrive();return guide(sel)}
   if(d.map){openMap([...MAPS,...saved].find(m=>m.id===d.map));return render()}
-  if(d.del){if(b.textContent!=='Sure?'){b.textContent='Sure?';return}saved=saved.filter(m=>m.id!==d.del);put('maps',saved);if(M.id===d.del){openMap(BUILTIN)}mode='maps';return render(true)}
+  if(d.del){if(b.textContent!=='Sure?'){b.textContent='Sure?';return}saved=saved.filter(m=>m.id!==d.del);put('maps',saved);if(M.id===d.del){openMap(BUILTIN)}else tabs();mode='maps';return render(true)}
   if(d.copy){const m=saved.find(m=>m.id===d.copy);navigator.clipboard.writeText(JSON.stringify(m)).then(()=>b.textContent='Copied',()=>b.textContent='Blocked');return}
   switch(b.id){
     case'chg':ret='list';mode='pick';cat=-1;off=false;return render();
@@ -299,6 +300,7 @@ $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 function arrive(){atShop(sel);if(queue.length)return nextOf();route=null;sel=null;mode='list';centre(loc,230*(M.floors[loc.f].img?2:1));render()}
 $('panel').addEventListener('change',e=>{if(e.target.id==='lift'){lift=e.target.checked;put('lift',lift);guide(sel)}if(e.target.id==='photo'&&e.target.files[0])scan(e.target.files[0])});
 $('q').addEventListener('input',()=>{if($('q').value){cat=-1;off=false}if(!['list','pick'].includes(mode)){mode='list';route=null;sel=null;queue=[]}render()});
+$('tabs').onclick=e=>{const b=e.target.closest('button'),m=b&&[...MAPS,...saved].find(m=>m.id===b.dataset.tab);if(!m)return;if(m.id===M.id){if(mode==='maps'){mode='list';render()}return}clearQ();openMap(m);render()};
 $('maps').onclick=()=>{mode='maps';route=null;sel=null;render()};
 $('floors').onclick=e=>{const b=e.target.closest('button');if(!b)return;fl=+b.dataset.fl;const v=M.floors[fl].view,r=svg.getBoundingClientRect(),pts=route?.p.pts.filter(p=>p.f===fl);if(pts?.length)fit(pts);else V={x:v[0]+v[2]/2,y:v[1]+v[3]/2,w:Math.max(v[2],v[3]*r.width/r.height)};drawMap()};
 const zoom=k=>{V.w*=k;drawMap()};$('zin').onclick=()=>zoom(.7);$('zout').onclick=()=>zoom(1.45);$('zme').onclick=()=>{centre(loc);drawMap()};

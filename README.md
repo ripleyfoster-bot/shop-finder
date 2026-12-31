@@ -3,7 +3,7 @@
 An interactive shopping centre map for iPhone. Search shops, see the nearest first, and get step-by-step walking directions. Works offline once installed.
 
 - `index.html`: the whole app
-- `sw.js`: offline storage. Raise the number in `shopfinder-3` every time `index.html` changes, or phones keep the old version
+- `sw.js`: offline storage. Raise the number in `shopfinder-4` every time `index.html` changes, or phones keep the old version
 - `manifest.json`, `icon.png`: Home Screen install
 - `docs/PROJECT_STATE.md`: what is built, tested and open
 
