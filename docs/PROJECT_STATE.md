@@ -22,8 +22,9 @@ Both use the same `index.html`. The GitHub copy only adds the manifest and icon 
 - 27 December 2026, iPhone: the installed app updated itself from 1.0 to 1.1
 - 27 December 2026, iPhone, version 1.1: the route via the first floor displays correctly (Luke to UGG, with screenshots). Seen on screen only: he did not walk it or use the escalators
 - 27 December 2026, at the centre: he reported both an up and a down escalator, with a photo of the north end beside UGG. The south end, near Caffe Valeria: Not yet defined
+- 31 December 2026, iPhone: updated to version 1.2, and Meadowhall opens (screenshot). He could not find it at first, because the main screen does not name the centre
 
-The earlier directions check was on version 1.0. Not yet tested by him: anything in version 1.2, including Meadowhall, walking the first-floor route, the escalators at the south end, my list, GPS, scanning.
+The earlier directions check was on version 1.0. Not yet tested by him: Meadowhall directions, the version 1.2 fixes to the first centre, walking the first-floor route, the escalators at the south end, my list, GPS, scanning.
 
 ## Built, tested by Claude in a desktop browser only
 - First centre, digitised from the photo: 114 shops, ground and first floors
@@ -59,7 +60,7 @@ The earlier directions check was on version 1.0. Not yet tested by him: anything
 - Left out of Meadowhall because the map shows no route to them: Inter Car Cleaning, and the Red, Yellow and Blue car parks
 
 ## Open
-1. Does version 1.2 show on Ripley's iPhone, and do both maps open?
+1. Should the main screen show the centre's name, with one tap to switch, and should stairs have a different symbol from escalators? Offered, waiting for his answer
 2. At Meadowhall, are the directions right, and do the lifts, stairs and escalators join up as assumed?
 3. At the first centre, which side is the UP escalator on at each end?
 4. How well does the scanner read a real map photo? Not yet tried
