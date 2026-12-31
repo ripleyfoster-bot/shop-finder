@@ -3,8 +3,8 @@
 An interactive shopping centre map for iPhone. Search shops, see the nearest first, and get step-by-step walking directions. Works offline once installed.
 
 - `index.html`: the whole app
-- `sw.js`: offline storage. Raise the number in `shopfinder-2` every time `index.html` changes, or phones keep the old version
+- `sw.js`: offline storage. Raise the number in `shopfinder-3` every time `index.html` changes, or phones keep the old version
 - `manifest.json`, `icon.png`: Home Screen install
 - `docs/PROJECT_STATE.md`: what is built, tested and open
 
-Shop positions and names were read from a photo of the centre's printed map in December 2026 and may be out of date. Not connected with any shopping centre.
+Two centres are built in. The first was read from a photo of its printed map in December 2026. Meadowhall was read from its centre map PDF, dated 20 November 2026. Either may be out of date. Not connected with any shopping centre.
